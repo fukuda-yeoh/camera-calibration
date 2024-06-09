@@ -170,7 +170,16 @@ class MainWidget(QtWidgets.QMainWindow):
                 self.distortion_coeffs,
                 self.rotation_vecs,
                 self.translation_vecs,
-            ) = cv.fisheye.calibrate(objpoints, imgpoints, imgshapes[0], None, None)
+            ) = cv.fisheye.calibrate(
+                objpoints,
+                imgpoints,
+                imgshapes[0],
+                None,
+                None,
+                flags=cv.fisheye.CALIB_RECOMPUTE_EXTRINSIC
+                + cv.fisheye.CALIB_CHECK_COND
+                + cv.fisheye.CALIB_FIX_SKEW,
+            )
 
         else:
             (

@@ -41,12 +41,12 @@ class BaseGuiSave:
                 elif isinstance(obj, QtWidgets.QDoubleSpinBox):
                     obj.setValue(float(value))
                 elif isinstance(
-                        obj,
-                        (
-                                QtWidgets.QRadioButton,
-                                QtWidgets.QCheckBox,
-                                QtWidgets.QPushButton,
-                        ),
+                    obj,
+                    (
+                        QtWidgets.QRadioButton,
+                        QtWidgets.QCheckBox,
+                        QtWidgets.QPushButton,
+                    ),
                 ):
                     obj.setChecked(strtobool(value))
                 elif isinstance(obj, QtWidgets.QComboBox):
@@ -61,9 +61,9 @@ def strtobool(val):
     'val' is anything else.
     """
     val = val.lower()
-    if val in ('y', 'yes', 't', 'true', 'on', '1'):
+    if val in ("y", "yes", "t", "true", "on", "1"):
         return 1
-    elif val in ('n', 'no', 'f', 'false', 'off', '0'):
+    elif val in ("n", "no", "f", "false", "off", "0"):
         return 0
     else:
         raise ValueError("invalid truth value %r" % (val,))
