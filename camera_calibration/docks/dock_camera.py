@@ -43,13 +43,6 @@ class CameraDock(BaseDock):
         self.connect_button.clicked.connect(self.connect_button_clicked)
         self.dock_layout.addWidget(self.connect_button)
 
-        if backend == "DSHOW":
-            self.settings_button = QtWidgets.QPushButton(self)
-            self.settings_button.setIcon(qta.icon("ri.settings-3-fill"))
-            self.settings_button.setText("Settings")
-            self.settings_button.clicked.connect(self.settings_button_clicked.emit)
-            self.dock_layout.addWidget(self.settings_button)
-
     def refresh_devices(self):
         self.devices_combobox.clear()
         self.cameras = get_cameras(10)

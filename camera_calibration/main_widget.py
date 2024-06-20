@@ -7,7 +7,6 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import qtawesome as qta
-
 from camera_calibration.custom_components import DroppableWidget, FlowLayout
 from camera_calibration.defs import (
     QtCore,
@@ -54,6 +53,9 @@ class MainWidget(QtWidgets.QMainWindow):
         self.main_layout.addWidget(self.scroll_area)
 
         self.context_menu = QtWidgets.QMenu(self.scroll_area_contents)
+        save_all_action = self.context_menu.addAction("Save All")
+        save_all_action.setIcon(qta.icon("mdi6.content-save"))
+        save_all_action.triggered.connect(self.save_all_in_area)
         clear_all_action = self.context_menu.addAction("Clear All")
         clear_all_action.setIcon(qta.icon("mdi6.delete", color="red"))
         clear_all_action.triggered.connect(self.clear_scroll_area)
@@ -130,6 +132,15 @@ class MainWidget(QtWidgets.QMainWindow):
             self.scroll_area_layout.removeWidget(image_display)
             image_display.deleteLater()
         self.image_display_items.clear()
+
+    def save_all_in_area(self):
+        save_dir = QtWidgets.QFileDialog.getExistingDirectory(self, caption="Save all")
+        save_path = Path(save_dir)
+        if not save_path.is_dir():
+            self.error_dialog("Invalid Path!")
+            return
+        for image_display in self.image_display_items:
+            image_display.save_image(save_path)
 
     def open_camera(self, camera_no):
         self.camera_display = CameraDisplay(camera_no, self)

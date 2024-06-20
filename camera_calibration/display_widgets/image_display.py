@@ -55,6 +55,10 @@ class ImageDisplay(QtWidgets.QFrame):
             self.label = label
             self.item_label.setText(label)
 
+    def save_image(self, save_dir):
+        name = self.item_label.text().split(".")[0]
+        cv.imwrite(save_dir / f"{name}.png", self.raw_image)
+
     def scale_image_to_width(self, width):
         self.image_width = width
         self.pixmap_label.setPixmap(self.pixmap.scaledToWidth(self.image_width))
