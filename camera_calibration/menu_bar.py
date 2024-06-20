@@ -1,13 +1,14 @@
 from pathlib import Path
 
 import qtawesome as qta
-
 from camera_calibration.defs import QtWidgets, Signal
 from camera_calibration.funcs import get_extensions_for_type
 
 
 class MenuBar(QtWidgets.QMenuBar):
     open_image_file = Signal(object)
+    test_calibration_camera = Signal()
+    test_calibration_image = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)
@@ -24,6 +25,18 @@ class MenuBar(QtWidgets.QMenuBar):
             qta.icon("mdi6.folder-open"), "Open Image Folder..."
         )
         self.open_image_folder_action.triggered.connect(self.add_folder)
+
+        self.test_menu = self.addMenu("Preview Calibration")
+
+        self.test_camera_action = self.test_menu.addAction(
+            qta.icon("mdi6.camera"), "Undistort Camera"
+        )
+        self.test_camera_action.triggered.connect(self.test_calibration_camera.emit)
+
+        self.test_image_action = self.test_menu.addAction(
+            qta.icon("mdi6.file-image"), "Undistort Image"
+        )
+        self.test_image_action.triggered.connect(self.test_calibration_image.emit)
 
     def add_file(self):
         extensions = [f"*{x}" for x, _ in get_extensions_for_type("image")]

@@ -16,10 +16,10 @@ from camera_calibration.defs import (
     settings_file,
     resource_dir,
 )
-from camera_calibration.display_widgets import ImageDisplay
-from camera_calibration.display_widgets.camera_display import CameraDisplay
+from camera_calibration.display_widgets import ImageDisplay, CameraDisplay
 from camera_calibration.docks import PatternDock, CameraDock, CalibrateDock
 from camera_calibration.menu_bar import MenuBar
+from camera_calibration.preview_calibration_widgets import PreviewImageCalibrationWidget
 
 
 class MainWidget(QtWidgets.QMainWindow):
@@ -35,6 +35,7 @@ class MainWidget(QtWidgets.QMainWindow):
         self.menu_bar = MenuBar(self)
         self.setMenuBar(self.menu_bar)
         self.menu_bar.open_image_file.connect(self.item_dropped)
+        self.menu_bar.test_calibration_image.connect(self.preview_calibration_image)
 
         self.main_widget = DroppableWidget(filetypes=["image"], parent=self)
         self.main_widget.setToolTip("Drop images here.")
@@ -82,6 +83,8 @@ class MainWidget(QtWidgets.QMainWindow):
         self.rotation_vecs = None
         self.translation_vecs = None
         self.save_path = None
+
+        self.preview_image_widget = None
 
         self.pool = QtCore.QThreadPool.globalInstance()
 
@@ -263,6 +266,12 @@ class MainWidget(QtWidgets.QMainWindow):
             self.translation_vecs,
             self.fisheye,
         )
+
+    def preview_calibration_image(self):
+        self.preview_image_widget = PreviewImageCalibrationWidget(self)
+        self.preview_image_widget.show()
+        if self.save_path is not None:
+            self.preview_image_widget.set_cal_dir(self.save_path)
 
     def wheelEvent(self, evt):
         if evt.modifiers() == QtCore.Qt.KeyboardModifier.ControlModifier:

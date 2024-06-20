@@ -89,6 +89,8 @@ class CameraDisplay(QtWidgets.QWidget):
             or event.key() == QtCore.Qt.Key.Key_Return
         ):
             self.camera_button_clicked()
+        else:
+            event.ignore()
 
     def closeEvent(self, event):
         if self.stream_worker is not None:
