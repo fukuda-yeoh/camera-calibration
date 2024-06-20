@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 import qtawesome as qta
+
 from camera_calibration.custom_components import PathEdit
 from camera_calibration.defs import QtCore, QtWidgets, Signal
 from camera_calibration.funcs import (
@@ -51,7 +52,7 @@ class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
         self.dir_button.setFlat(True)
         self.dir_button.setMaximumWidth(20)
         self.dir_button.setFocusPolicy(QtCore.Qt.NoFocus)
-        self.dir_button.clicked.connect(self.set_dir)
+        self.dir_button.clicked.connect(lambda _: self.set_dir())
         self.dir_button.setToolTip("Get calibration file.")
         grid.addWidget(self.dir_button, 0, 2)
 
@@ -63,11 +64,11 @@ class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
         self.scale_spinbox.valueChanged.connect(self.update_intrinsic_cal)
         grid.addWidget(self.scale_spinbox, 1, 1)
 
-    def set_dir(self, path: Path = None):
+    def set_dir(self, path=None):
         if path is None:
             file_name, _ = QtWidgets.QFileDialog.getOpenFileName(self)
         else:
-            file_name = str(path.resolve())
+            file_name = str(path)
         if file_name:
             self.intrinsic_cal_file_edit.blockSignals(True)
             self.intrinsic_cal_file_edit.setText(file_name)
@@ -99,7 +100,6 @@ class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
         return self.scale_spinbox.value()
 
     def update_intrinsic_cal(self):
-        self.mutex.lock()
         try:
             file_name = self.intrinsic_cal_file_edit.text()
             self.K, self.D, self.fisheye = load_intrinsic(Path(file_name).resolve())
@@ -121,7 +121,6 @@ class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
         except Exception as e:
             self.set_cal_bad()
             logging.warning(f"Intrinsic calibration load unsuccessful. {e}")
-        self.mutex.unlock()
 
         if self.frame_shape and self.cal_ok:
             self.intrinsic_settings_updated.emit(self.cal_ok, self.map_x, self.map_y)

@@ -49,7 +49,6 @@ class PreviewImageCalibrationWidget(QtWidgets.QWidget):
         self.raw_image = None
         self.image = None
         self.pixmap = None
-        self.count = 1
 
     def set_image(self, image):
         qt_img = cvImg_to_qImg(image)

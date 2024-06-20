@@ -1,1 +1,2 @@
-from .preview_calibration import PreviewImageCalibrationWidget
+from .preview_calibration_camera import PreviewCameraCalibrationWidget
+from .preview_calibration_image import PreviewImageCalibrationWidget

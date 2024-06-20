@@ -104,7 +104,7 @@ def get_undistort_funcs(
         map_x, map_y = cv.initUndistortRectifyMap(
             intrinsic_matrix,
             distortion_coeffs,
-            None,
+            np.eye(3),
             newcameramtx,
             (w, h),
             cv.CV_16SC2,

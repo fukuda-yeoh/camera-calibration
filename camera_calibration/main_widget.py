@@ -19,7 +19,10 @@ from camera_calibration.defs import (
 from camera_calibration.display_widgets import ImageDisplay, CameraDisplay
 from camera_calibration.docks import PatternDock, CameraDock, CalibrateDock
 from camera_calibration.menu_bar import MenuBar
-from camera_calibration.preview_calibration_widgets import PreviewImageCalibrationWidget
+from camera_calibration.preview_calibration_widgets import (
+    PreviewImageCalibrationWidget,
+    PreviewCameraCalibrationWidget,
+)
 
 
 class MainWidget(QtWidgets.QMainWindow):
@@ -36,6 +39,7 @@ class MainWidget(QtWidgets.QMainWindow):
         self.setMenuBar(self.menu_bar)
         self.menu_bar.open_image_file.connect(self.item_dropped)
         self.menu_bar.test_calibration_image.connect(self.preview_calibration_image)
+        self.menu_bar.test_calibration_camera.connect(self.preview_calibration_camera)
 
         self.main_widget = DroppableWidget(filetypes=["image"], parent=self)
         self.main_widget.setToolTip("Drop images here.")
@@ -85,6 +89,7 @@ class MainWidget(QtWidgets.QMainWindow):
         self.save_path = None
 
         self.preview_image_widget = None
+        self.preview_camera_widget = None
 
         self.pool = QtCore.QThreadPool.globalInstance()
 
@@ -269,9 +274,20 @@ class MainWidget(QtWidgets.QMainWindow):
 
     def preview_calibration_image(self):
         self.preview_image_widget = PreviewImageCalibrationWidget(self)
+        self.preview_image_widget.error_report.connect(self.error_dialog)
         self.preview_image_widget.show()
         if self.save_path is not None:
             self.preview_image_widget.set_cal_dir(self.save_path)
+
+    def preview_calibration_camera(self):
+        camera_no = self.get_camera_no()
+        self.preview_camera_widget = PreviewCameraCalibrationWidget(camera_no, self)
+        self.preview_camera_widget.show()
+        if self.save_path is not None:
+            self.preview_camera_widget.set_cal_dir(self.save_path)
+
+    def get_camera_no(self):
+        return 0
 
     def wheelEvent(self, evt):
         if evt.modifiers() == QtCore.Qt.KeyboardModifier.ControlModifier:
