@@ -11,7 +11,7 @@ class CameraDock(BaseDock):
     connect_camera_clicked = Signal(int)
     settings_button_clicked = Signal()
 
-    def __init__(self, backend=""):
+    def __init__(self):
         super().__init__()
 
         self.setWindowTitle("Camera")

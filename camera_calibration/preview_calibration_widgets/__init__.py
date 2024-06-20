@@ -1,2 +1,3 @@
 from .preview_calibration_camera import PreviewCameraCalibrationWidget
 from .preview_calibration_image import PreviewImageCalibrationWidget
+from .select_camera_dialog import SelectCameraDialog

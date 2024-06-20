@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import qtawesome as qta
+
 from camera_calibration.custom_components import DroppableWidget, FlowLayout
 from camera_calibration.defs import (
     QtCore,
@@ -22,6 +23,7 @@ from camera_calibration.menu_bar import MenuBar
 from camera_calibration.preview_calibration_widgets import (
     PreviewImageCalibrationWidget,
     PreviewCameraCalibrationWidget,
+    SelectCameraDialog,
 )
 
 
@@ -281,13 +283,21 @@ class MainWidget(QtWidgets.QMainWindow):
 
     def preview_calibration_camera(self):
         camera_no = self.get_camera_no()
+        if camera_no is False:
+            return
+
         self.preview_camera_widget = PreviewCameraCalibrationWidget(camera_no, self)
         self.preview_camera_widget.show()
         if self.save_path is not None:
             self.preview_camera_widget.set_cal_dir(self.save_path)
 
     def get_camera_no(self):
-        return 0
+        dialog = SelectCameraDialog(parent=self)
+        dialog.exec()
+        if dialog.result():
+            return dialog.camera_no
+        else:
+            return False
 
     def wheelEvent(self, evt):
         if evt.modifiers() == QtCore.Qt.KeyboardModifier.ControlModifier:
