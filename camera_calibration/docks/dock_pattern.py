@@ -149,8 +149,8 @@ class MyPatternDisplay(QtWidgets.QLabel):
 
         self.pixmap = make_pattern_pixmap(
             self.windowHandle().screen(),
-            self.settings["cols"],
-            self.settings["rows"],
+            self.settings["cols"] + 1,
+            self.settings["rows"] + 1,
             self.settings["size"],
             page_width,
             page_height,

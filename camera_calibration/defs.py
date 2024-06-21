@@ -1,7 +1,7 @@
 from pathlib import Path
 
 project_name = "camera-calibration"
-app_version = "0.1.5"
+app_version = "0.1.8"
 
 module_name = project_name.replace("-", "_")
 
@@ -25,32 +25,24 @@ except ModuleNotFoundError:
         backend_name = "pyqt5"
 
 
+def config_dir() -> Path:
+    d = Path.home() / f".{project_name}"
+    d.mkdir(exist_ok=True)
+    return d
+
+
 def project_root() -> Path:
-    Path(__file__).parent.mkdir(exist_ok=True, parents=True)
-    return Path(__file__).parent
+    Path(__file__).parent.parent.mkdir(exist_ok=True, parents=True)
+    return Path(__file__).parent.parent
 
 
-def settings_file() -> Path:
-    p = project_root()
-    if "Temp" in p.parts:
-        f = (
-            p.parents[len(p.parts) - 2 - p.parts.index("Temp")]
-            / f"{project_name}"
-            / f"{project_name}.ini"
-        )
-    else:
-        f = project_root() / f"{project_name}.ini"
-
-    f.parent.mkdir(exist_ok=True, parents=True)
-    return f
+def ui_file() -> Path:
+    return config_dir() / "camcal_ui_restore.ini"
 
 
 def log_file() -> Path:
-    return Path.cwd() / f"{project_name}.log"
+    return config_dir() / f"{project_name}.log"
 
 
 def resource_dir() -> Path:
-    return project_root() / "resource"
-
-
-config_file_name = f"{project_name}-config.ini"
+    return project_root() / module_name / "resource"

@@ -14,7 +14,7 @@ from camera_calibration.defs import (
     QtGui,
     QtWidgets,
     log_file,
-    settings_file,
+    ui_file,
     resource_dir,
 )
 from camera_calibration.display_widgets import ImageDisplay, CameraDisplay
@@ -96,10 +96,10 @@ class MainWidget(QtWidgets.QMainWindow):
         self.pool = QtCore.QThreadPool.globalInstance()
 
         # load settings from previous session
-        self.settings_file = settings_file()
+        self.settings_file = ui_file()
         if self.settings_file.is_file():
             settings = QtCore.QSettings(
-                str(self.settings_file), QtCore.QSettings.IniFormat
+                str(self.settings_file), QtCore.QSettings.Format.IniFormat
             )
             self.gui_restore(settings)
 
@@ -123,8 +123,8 @@ class MainWidget(QtWidgets.QMainWindow):
 
         pattern_settings = self.docks["Pattern"].get_settings()
         image_display.find_points(
-            pattern_settings["rows"] - 1,
-            pattern_settings["cols"] - 1,
+            pattern_settings["rows"],
+            pattern_settings["cols"],
             pattern_settings["pattern"],
         )
 
@@ -328,7 +328,9 @@ class MainWidget(QtWidgets.QMainWindow):
 
     def closeEvent(self, event):
         """save before closing"""
-        settings = QtCore.QSettings(str(self.settings_file), QtCore.QSettings.IniFormat)
+        settings = QtCore.QSettings(
+            str(self.settings_file), QtCore.QSettings.Format.IniFormat
+        )
         self.gui_save(settings)
         event.accept()
 

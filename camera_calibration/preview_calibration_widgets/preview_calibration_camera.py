@@ -50,12 +50,13 @@ class PreviewCameraCalibrationWidget(QtWidgets.QWidget):
         self.image = None
         self.pixmap = None
 
-        self.cal_ok, self.map_x, self.map_y = None, None, None
+        self.cal_ok, self.map_x, self.map_y = False, None, None
 
     def set_image(self, image):
         if self.cal_ok:
             self.image = undistort_map(image, self.map_x, self.map_y)
         else:
+            self.load_intrinsic_groupbox.set_frame_shape(image.shape)
             self.image = image
 
         qt_img = cvImg_to_qImg(self.image)

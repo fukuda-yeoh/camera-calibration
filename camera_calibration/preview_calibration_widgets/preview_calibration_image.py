@@ -1,5 +1,6 @@
 import cv2 as cv
 import qtawesome as qta
+
 from camera_calibration.custom_components import DroppableWidget
 from camera_calibration.defs import QtCore, QtWidgets, QtGui, Signal
 from camera_calibration.funcs import cvImg_to_qImg, undistort_map
