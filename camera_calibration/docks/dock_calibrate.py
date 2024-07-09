@@ -1,12 +1,12 @@
 import qtawesome as qta
+from qtpy import QtCore, QtWidgets
 
 from camera_calibration.custom_components.dock_base import BaseDock
-from camera_calibration.defs import QtCore, QtWidgets, Signal
 
 
 class CalibrateDock(BaseDock):
-    start_calibrate = Signal(bool)
-    save_clicked = Signal()
+    start_calibrate = QtCore.Signal(bool)
+    save_clicked = QtCore.Signal()
 
     def __init__(self):
         super().__init__()

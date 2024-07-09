@@ -1,6 +1,6 @@
 import cv2
 
-from camera_calibration.defs import QtGui
+from qtpy import QtGui
 
 
 def data_to_bbox(x, y, wx, wy):

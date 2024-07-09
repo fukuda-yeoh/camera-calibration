@@ -1,11 +1,12 @@
 from pathlib import Path
 
-from camera_calibration.defs import QtCore, QtWidgets, Signal
+from qtpy import QtCore, QtWidgets
+
 from camera_calibration.funcs import check_file_type
 
 
 class DroppableWidget(QtWidgets.QWidget):
-    item_dropped = Signal(object)
+    item_dropped = QtCore.Signal(object)
 
     def __init__(self, *args, filetypes=None, **kwargs):
         super().__init__(*args, **kwargs)

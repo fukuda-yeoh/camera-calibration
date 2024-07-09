@@ -1,8 +1,8 @@
 import re
 
 import qtawesome as qta
+from qtpy import QtCore, QtWidgets
 
-from camera_calibration.defs import QtCore, QtWidgets
 from camera_calibration.funcs.opencv_camera import get_cameras
 
 

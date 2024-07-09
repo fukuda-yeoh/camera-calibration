@@ -1,13 +1,13 @@
 import cv2 as cv
 import qtawesome as qta
+from qtpy import QtCore, QtGui, QtWidgets
 
 from camera_calibration.custom_components import tab10_gbr, tab10_rgb
-from camera_calibration.defs import QtCore, QtWidgets, QtGui, Signal
 from camera_calibration.funcs import cvImg_to_qImg, find_points
 
 
 class ImageDisplay(QtWidgets.QFrame):
-    close_clicked = Signal()
+    close_clicked = QtCore.Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)
@@ -161,7 +161,7 @@ class ImageDisplay(QtWidgets.QFrame):
 
 
 class FindPointsSignals(QtCore.QObject):
-    points_found = Signal(object)
+    points_found = QtCore.Signal(object)
 
 
 class FindPointsRunnable(QtCore.QRunnable):

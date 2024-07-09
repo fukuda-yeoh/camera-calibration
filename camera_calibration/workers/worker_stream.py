@@ -1,11 +1,11 @@
 import cv2 as cv
 
-from camera_calibration.defs import QtCore, Signal
+from qtpy import QtCore
 
 
 class StreamWorker(QtCore.QObject):
-    new_frame = Signal(object)
-    finished = Signal()
+    new_frame = QtCore.Signal(object)
+    finished = QtCore.Signal()
 
     def __init__(
         self,

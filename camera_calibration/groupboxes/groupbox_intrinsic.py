@@ -3,9 +3,9 @@ from pathlib import Path
 
 import numpy as np
 import qtawesome as qta
+from qtpy import QtCore, QtWidgets
 
 from camera_calibration.custom_components import PathEdit
-from camera_calibration.defs import QtCore, QtWidgets, Signal
 from camera_calibration.funcs import (
     get_undistort_funcs,
     load_intrinsic,
@@ -13,7 +13,7 @@ from camera_calibration.funcs import (
 
 
 class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
-    intrinsic_settings_updated = Signal(bool, object, object)
+    intrinsic_settings_updated = QtCore.Signal(bool, object, object)
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)
@@ -41,7 +41,8 @@ class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
         self.intrinsic_cal_file_edit = PathEdit("file", self)
         self.intrinsic_cal_file_edit.acceptDrops()
         self.intrinsic_cal_file_edit.setSizePolicy(
-            QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Preferred
+            QtWidgets.QSizePolicy.Policy.Expanding,
+            QtWidgets.QSizePolicy.Policy.Preferred,
         )
         self.intrinsic_cal_file_edit.textChanged.connect(self.update_intrinsic_cal)
         self.intrinsic_cal_file_edit.setToolTip("Calibration file path.")

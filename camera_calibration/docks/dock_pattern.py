@@ -1,9 +1,9 @@
 from pathlib import Path
 
 import qtawesome as qta
+from qtpy import QtCore, QtWidgets
 
 from camera_calibration.custom_components.dock_base import BaseDock
-from camera_calibration.defs import QtCore, QtWidgets, Signal
 from camera_calibration.funcs import make_pattern_pixmap
 
 
@@ -123,7 +123,7 @@ class PatternDock(BaseDock):
 
 
 class MyPatternDisplay(QtWidgets.QLabel):
-    closed = Signal()
+    closed = QtCore.Signal()
 
     def __init__(self, settings, parent=None):
         super().__init__(parent=parent)
@@ -133,6 +133,7 @@ class MyPatternDisplay(QtWidgets.QLabel):
         self.resize(600, 600)
 
         self.setWindowTitle("Pattern (F11 to toggle Full Screen)")
+        self.setWindowIcon(qta.icon("mdi6.checkerboard"))
 
         self.setAlignment(QtCore.Qt.AlignmentFlag.AlignHCenter)
         self.setSizePolicy(

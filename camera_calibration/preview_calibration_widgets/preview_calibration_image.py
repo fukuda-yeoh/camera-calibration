@@ -1,14 +1,14 @@
 import cv2 as cv
 import qtawesome as qta
+from qtpy import QtCore, QtGui, QtWidgets
 
 from camera_calibration.custom_components import DroppableWidget
-from camera_calibration.defs import QtCore, QtWidgets, QtGui, Signal
 from camera_calibration.funcs import cvImg_to_qImg, undistort_map
 from camera_calibration.groupboxes import LoadIntrinsicGroupbox
 
 
 class PreviewImageCalibrationWidget(QtWidgets.QWidget):
-    error_report = Signal(str)
+    error_report = QtCore.Signal(str)
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)

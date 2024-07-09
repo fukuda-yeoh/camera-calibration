@@ -1,13 +1,13 @@
 import qtawesome as qta
+from qtpy import QtCore, QtGui, QtWidgets
 
-from camera_calibration.defs import QtCore, QtWidgets, QtGui, Signal
 from camera_calibration.funcs import cvImg_to_qImg
 from camera_calibration.workers.worker_stream import StreamWorker
 
 
 class CameraDisplay(QtWidgets.QWidget):
-    add_image = Signal(object, str)
-    closed = Signal()
+    add_image = QtCore.Signal(object, str)
+    closed = QtCore.Signal()
 
     def __init__(self, camera_no, parent=None):
         super().__init__(parent=parent)

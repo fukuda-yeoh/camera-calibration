@@ -1,15 +1,15 @@
 from pathlib import Path
 
 import qtawesome as qta
+from qtpy import QtCore, QtWidgets
 
-from camera_calibration.defs import QtWidgets, Signal
 from camera_calibration.funcs import get_extensions_for_type
 
 
 class MenuBar(QtWidgets.QMenuBar):
-    open_image_file = Signal(object)
-    test_calibration_camera = Signal()
-    test_calibration_image = Signal()
+    open_image_file = QtCore.Signal(object)
+    test_calibration_camera = QtCore.Signal()
+    test_calibration_image = QtCore.Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)
@@ -44,7 +44,7 @@ class MenuBar(QtWidgets.QMenuBar):
         file_names, _ = QtWidgets.QFileDialog.getOpenFileNames(
             self,
             "Open Image File",
-            None,
+            "",
             f"Image Files ({' '.join(extensions)})",
         )
         if file_names:

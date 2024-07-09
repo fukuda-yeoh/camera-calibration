@@ -7,16 +7,10 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import qtawesome as qta
+from qtpy import QtCore, QtGui, QtWidgets
 
 from camera_calibration.custom_components import DroppableWidget, FlowLayout
-from camera_calibration.defs import (
-    QtCore,
-    QtGui,
-    QtWidgets,
-    log_file,
-    ui_file,
-    resource_dir,
-)
+from camera_calibration.defs import log_file, ui_file, resource_dir
 from camera_calibration.display_widgets import ImageDisplay, CameraDisplay
 from camera_calibration.docks import PatternDock, CameraDock, CalibrateDock
 from camera_calibration.menu_bar import MenuBar

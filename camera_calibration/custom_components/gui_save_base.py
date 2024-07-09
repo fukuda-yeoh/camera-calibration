@@ -1,7 +1,8 @@
 import inspect
 
+from qtpy import QtWidgets
+
 from camera_calibration.custom_components.path_edit import PathEdit
-from camera_calibration.defs import QtWidgets
 
 
 class BaseGuiSave:

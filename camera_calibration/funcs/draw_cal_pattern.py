@@ -1,4 +1,4 @@
-from camera_calibration.defs import QtCore, QtWidgets, QtGui
+from qtpy import QtCore, QtGui, QtWidgets
 
 
 def make_pattern_pixmap(

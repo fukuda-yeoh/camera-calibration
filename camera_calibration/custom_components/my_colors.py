@@ -1,4 +1,4 @@
-from camera_calibration.defs import QtGui
+from qtpy import QtGui
 
 tab10_rgb = {
     "blue": (31, 119, 180),

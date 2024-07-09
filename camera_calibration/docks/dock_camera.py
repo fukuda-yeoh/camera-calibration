@@ -1,15 +1,15 @@
 import re
 
 import qtawesome as qta
+from qtpy import QtCore, QtWidgets
 
 from camera_calibration.custom_components.dock_base import BaseDock
-from camera_calibration.defs import QtWidgets, Signal
 from camera_calibration.funcs.opencv_camera import get_cameras
 
 
 class CameraDock(BaseDock):
-    connect_camera_clicked = Signal(int)
-    settings_button_clicked = Signal()
+    connect_camera_clicked = QtCore.Signal(int)
+    settings_button_clicked = QtCore.Signal()
 
     def __init__(self):
         super().__init__()
