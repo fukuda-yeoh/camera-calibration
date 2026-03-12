@@ -17,7 +17,7 @@ qtpy = "~2.4"
 [tool.poetry.group.dev.dependencies]
 pytest = "~8.2"
 pyinstaller = "~6.9"
-black = "~24"
+black = "~26"
 
 [build-system]
 requires = ["poetry-core"]
