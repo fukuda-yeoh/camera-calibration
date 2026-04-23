@@ -15,7 +15,7 @@ platformdirs = "^4.2.2"
 qtpy = "~2.4"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "~8.2"
+pytest = "~9.0"
 pyinstaller = "~6.9"
 black = "~24"
 
