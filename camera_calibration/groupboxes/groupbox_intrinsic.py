@@ -50,7 +50,6 @@ class LoadIntrinsicGroupbox(QtWidgets.QGroupBox):
 
         self.dir_button = QtWidgets.QPushButton(self)
         self.dir_button.setText("…")
-        self.dir_button.setFlat(True)
         self.dir_button.setMaximumWidth(20)
         self.dir_button.setFocusPolicy(QtCore.Qt.NoFocus)
         self.dir_button.clicked.connect(lambda _: self.set_dir())

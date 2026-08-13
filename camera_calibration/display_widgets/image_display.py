@@ -23,7 +23,6 @@ class ImageDisplay(QtWidgets.QFrame):
 
         self.delete_button = QtWidgets.QPushButton(self)
         self.delete_button.setIcon(qta.icon("mdi6.close"))
-        self.delete_button.setFlat(True)
         self.delete_button.clicked.connect(self.close_clicked.emit)
         layout.addWidget(self.delete_button, 0, 1)
 
